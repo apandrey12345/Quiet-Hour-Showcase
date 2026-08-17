@@ -1,6 +1,8 @@
 # Quiet Hour - Interactive Product Showcase
 
-![Quiet Hour showcase preview](assets/preview.jpg)
+[![Quiet Hour showcase preview](https://apandrey12345.github.io/Quiet-Hour-Showcase/assets/preview.jpg)](https://apandrey12345.github.io/Quiet-Hour-Showcase/)
+
+**[Open the interactive demo](https://apandrey12345.github.io/Quiet-Hour-Showcase/)**
 
 This repository is a safe, self-contained portfolio demonstration of **Quiet
 Hour (Тихий час)**, a location-based Progressive Web App created for temporary
