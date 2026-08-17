@@ -1,6 +1,6 @@
 # Quiet Hour - Interactive Product Showcase
 
-![Quiet Hour showcase preview](assets/preview.png)
+![Quiet Hour showcase preview](assets/preview.jpg)
 
 This repository is a safe, self-contained portfolio demonstration of **Quiet
 Hour (Тихий час)**, a location-based Progressive Web App created for temporary
