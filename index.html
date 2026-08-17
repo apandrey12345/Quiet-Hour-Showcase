@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#154b37">
+    <meta
+      name="description"
+      content="A sanitized interactive portfolio showcase of Quiet Hour, a location-based food-offer PWA created by Andrey Prokopyev."
+    >
+    <meta property="og:title" content="Quiet Hour - Interactive Product Showcase">
+    <meta
+      property="og:description"
+      content="Customer discovery, business offer management, and analytics in a safe fictional-data demo."
+    >
+    <meta property="og:image" content="assets/preview.png">
+    <title>Quiet Hour - Product Showcase</title>
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="portfolio-notice">
+      <span class="notice-dot" aria-hidden="true"></span>
+      Portfolio demo with fictional venues and data
+    </div>
+
+    <header class="app-header">
+      <a class="brand" href="#customer" aria-label="Quiet Hour customer demo">
+        <img src="assets/logo.png" alt="" width="44" height="44">
+        <span>
+          <strong>Quiet Hour</strong>
+          <small>Тихий час</small>
+        </span>
+      </a>
+
+      <nav class="mode-switch" aria-label="Showcase section">
+        <button class="mode-button is-active" type="button" data-screen="customer" aria-pressed="true">
+          Customer
+        </button>
+        <button class="mode-button" type="button" data-screen="business" aria-pressed="false">
+          Business
+        </button>
+        <button class="mode-button" type="button" data-screen="project" aria-pressed="false">
+          Project
+        </button>
+      </nav>
+
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="screen is-active" id="customer-screen" data-screen-panel="customer">
+        <div class="customer-controls">
+          <div class="location-control">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <small>Your location</small>
+              <strong id="location-label">Near Chistye Prudy, Moscow</strong>
+            </div>
+            <button class="icon-button location-refresh" type="button" aria-label="Refresh location" title="Refresh location">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7"></circle>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                <circle cx="12" cy="12" r="2"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <div class="category-row" role="group" aria-label="Offer category">
+            <button class="category-chip is-active" type="button" data-category="all">All</button>
+            <button class="category-chip" type="button" data-category="coffee">Coffee</button>
+            <button class="category-chip" type="button" data-category="bakery">Bakery</button>
+            <button class="category-chip" type="button" data-category="dessert">Desserts</button>
+          </div>
+
+          <div class="filter-bar">
+            <label for="radius-input">Radius: <strong><span id="radius-value">5</span> km</strong></label>
+            <input id="radius-input" type="range" min="1" max="12" value="5" step="1">
+            <button class="filter-button" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4"></path>
+              </svg>
+              Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="customer-heading content-width">
+          <div>
+            <p class="eyebrow">Available now</p>
+            <h1>Offers nearby</h1>
+            <p><span id="offer-count">3</span> fictional offers match your filters.</p>
+          </div>
+          <div class="view-switch" role="group" aria-label="Customer result view">
+            <button class="view-button is-active" type="button" data-view="list" aria-pressed="true">List</button>
+            <button class="view-button" type="button" data-view="map" aria-pressed="false">Map</button>
+          </div>
+        </div>
+
+        <div class="customer-layout content-width" data-customer-view="list">
+          <div class="offer-list" id="offer-list" aria-live="polite"></div>
+
+          <aside class="map-panel" aria-label="Fictional offer map">
+            <div class="map-label">
+              <strong>Offer map</strong>
+              <span>Fictional preview</span>
+            </div>
+            <div class="map-canvas" id="map-canvas">
+              <span class="map-road road-a"></span>
+              <span class="map-road road-b"></span>
+              <span class="map-road road-c"></span>
+              <span class="map-river"></span>
+              <span class="map-area area-a">Tverskoy</span>
+              <span class="map-area area-b">Basmanny</span>
+              <div class="radius-ring" id="radius-ring"></div>
+              <div class="user-marker" title="Your fictional location"></div>
+              <div id="map-markers"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="business-screen" data-screen-panel="business" hidden>
+        <div class="business-intro content-width">
+          <div>
+            <p class="eyebrow">Verified business preview</p>
+            <h1>Turn a quiet hour into live demand.</h1>
+            <p>Demo Cafe on Pokrovka · Chistye Prudy district</p>
+          </div>
+          <button class="primary-button mock-action" type="button" data-message="Offer editor preview opened">
+            Create offer
+          </button>
+        </div>
+
+        <div class="audience-strip content-width">
+          <div>
+            <span>District audience</span>
+            <strong>125 of 1,000 guests</strong>
+          </div>
+          <div class="progress-track" aria-label="District audience progress: 12.5 percent">
+            <span style="width: 12.5%"></span>
+          </div>
+          <small>Free pilot period remains active while the neighborhood audience grows.</small>
+        </div>
+
+        <div class="business-tabs content-width" role="tablist" aria-label="Business dashboard view">
+          <button class="business-tab is-active" type="button" data-business-tab="offers" role="tab" aria-selected="true">Offers</button>
+          <button class="business-tab" type="button" data-business-tab="profile" role="tab" aria-selected="false">Profile</button>
+          <button class="business-tab" type="button" data-business-tab="analytics" role="tab" aria-selected="false">Analytics</button>
+        </div>
+
+        <div class="business-panel content-width is-active" data-business-panel="offers">
+          <div class="metric-grid">
+            <article><strong>1</strong><span>Active offer</span></article>
+            <article><strong>68</strong><span>Views today</span></article>
+            <article><strong>17</strong><span>Promo opens</span></article>
+            <article><strong>25%</strong><span>Potential conversion</span></article>
+          </div>
+
+          <div class="business-workspace">
+            <section class="active-offer-section">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Active now</p>
+                  <h2>20% off coffee and a croissant</h2>
+                </div>
+                <span class="status-pill">2 h 18 min</span>
+              </div>
+              <dl class="offer-metrics">
+                <div><dt>Promo code</dt><dd>QH-C7M4</dd></div>
+                <div><dt>Views</dt><dd>68</dd></div>
+                <div><dt>Opens</dt><dd>17</dd></div>
+              </dl>
+              <div class="button-row">
+                <button class="secondary-button mock-action" type="button" data-message="Offer saved as a template">Save as template</button>
+                <button class="secondary-button mock-action" type="button" data-message="Offer paused in the demo">Pause</button>
+              </div>
+            </section>
+
+            <section class="recent-section">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Last 30 days</p>
+                  <h2>Recent performance</h2>
+                </div>
+              </div>
+              <div class="mini-chart" aria-label="Fictional seven-day views chart">
+                <span style="height: 38%"><small>Mon</small></span>
+                <span style="height: 52%"><small>Tue</small></span>
+                <span style="height: 45%"><small>Wed</small></span>
+                <span style="height: 72%"><small>Thu</small></span>
+                <span style="height: 63%"><small>Fri</small></span>
+                <span style="height: 90%"><small>Sat</small></span>
+                <span style="height: 76%"><small>Sun</small></span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="business-panel content-width" data-business-panel="profile" hidden>
+          <div class="profile-preview">
+            <img src="assets/coffee-offer.jpg" alt="Fictional cappuccino and croissant offer">
+            <div>
+              <p class="eyebrow">Public place profile</p>
+              <h2>Demo Cafe on Pokrovka</h2>
+              <p>Pokrovka Street, Moscow · Coffee and bakery</p>
+              <dl class="profile-details">
+                <div><dt>District</dt><dd>Chistye Prudy</dd></div>
+                <div><dt>Average receipt</dt><dd>850 RUB</dd></div>
+                <div><dt>Photos</dt><dd>3 ready</dd></div>
+              </dl>
+              <button class="primary-button mock-action" type="button" data-message="Profile editor preview opened">Edit profile</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="business-panel content-width" data-business-panel="analytics" hidden>
+          <div class="analytics-layout">
+            <section>
+              <p class="eyebrow">Thirty-day summary</p>
+              <h2>Offers create measurable interest.</h2>
+              <div class="analytics-total"><strong>1,284</strong><span>offer views</span></div>
+              <div class="analytics-total"><strong>286</strong><span>promo-code opens</span></div>
+              <div class="analytics-total"><strong>98,400 RUB</strong><span>potential revenue estimate</span></div>
+            </section>
+            <section class="ranked-list">
+              <h2>Best-performing offers</h2>
+              <ol>
+                <li><span>20% off coffee and a croissant</span><strong>472 views</strong></li>
+                <li><span>Second pastry for half price</span><strong>351 views</strong></li>
+                <li><span>Evening dessert set</span><strong>286 views</strong></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="project-screen" data-screen-panel="project" hidden>
+        <div class="project-lead content-width">
+          <p class="eyebrow">Founder-led product</p>
+          <h1>Built from concept to a deployed production pilot.</h1>
+          <p>
+            Quiet Hour was conceived and primarily created by Andrey Prokopyev. He completed the majority of the product strategy,
+            UI/UX and digital design, frontend and backend engineering, testing, deployment work, B2B outreach, and pilot operations.
+          </p>
+        </div>
+
+        <div class="ownership-band">
+          <div class="content-width ownership-grid">
+            <article>
+              <span>01</span>
+              <h2>Product and design</h2>
+              <p>Problem definition, business model, customer and business journeys, visual identity, interface design, and physical table stands.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h2>Full-stack engineering</h2>
+              <p>PWA frontend, Django APIs, authentication, offers, analytics, geolocation, maps, email, push notifications, testing, and deployment.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h2>Commercial execution</h2>
+              <p>Direct B2B pitching, owner conversations, onboarding, objection handling, printed-material delivery, logistics, and real-world feedback.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="project-details content-width">
+          <section>
+            <p class="eyebrow">Original product</p>
+            <h2>A real operational system, not only a design concept.</h2>
+            <p>
+              The production pilot used a modular JavaScript PWA, Django APIs, PostgreSQL, queued Web Push, transactional email,
+              geocoding providers, map integrations, internal approval tooling, analytics, and backup-first deployments.
+            </p>
+          </section>
+          <section>
+            <p class="eyebrow">Showcase safety</p>
+            <h2>This public demo is intentionally separate.</h2>
+            <p>
+              It contains fictional venues, generated imagery, and no live API connection. Real users, businesses, credentials,
+              operational documentation, private media, and production infrastructure remain outside this repository.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="offer-dialog" id="offer-dialog">
+      <button class="dialog-close icon-button" type="button" aria-label="Close offer" title="Close offer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+      <img id="dialog-image" src="assets/coffee-offer.jpg" alt="">
+      <div class="dialog-content">
+        <p class="eyebrow" id="dialog-category">Coffee</p>
+        <h2 id="dialog-title">20% off coffee and a croissant</h2>
+        <p id="dialog-place">Morning Form</p>
+        <div class="promo-code" id="dialog-code">QH-C7M4</div>
+        <div class="dialog-meta">
+          <span id="dialog-distance">0.8 km away</span>
+          <span id="dialog-time">Active for 42 min</span>
+        </div>
+        <button class="primary-button dialog-done" type="button">Done</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
